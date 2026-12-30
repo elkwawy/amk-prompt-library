@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05070f" />
+    <meta
+      name="description"
+      content="AMK Prompt Library — مكتبة برومبتات جاهزة وعملية للمطورين والمسوّقين: من أول فكرة المشروع لحد إطلاق كامبين تسويقي كامل."
+    />
+    <title>AMK Prompt Library — مكتبة البرومبتات</title>
+    <script>
+      // نحدد الثيم قبل أول رسم للصفحة عشان مفيش وميض
+      (function () {
+        try {
+          var t = localStorage.getItem('amk:theme');
+          var root = document.documentElement;
+          if (t === 'light') {
+            root.classList.remove('dark');
+            root.style.colorScheme = 'light';
+          } else {
+            root.classList.add('dark');
+            root.style.colorScheme = 'dark';
+          }
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', t === 'light' ? '#f5f6fc' : '#05070f');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
