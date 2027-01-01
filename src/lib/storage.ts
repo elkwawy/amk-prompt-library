@@ -8,11 +8,13 @@ export function readLS<T>(key: string, fallback: T): T {
   }
 }
 
-export function writeLS(key: string, value: unknown): void {
+/** يرجع false لو فشل الحفظ (التخزين ممتلئ أو محظور في المتصفح) */
+export function writeLS(key: string, value: unknown): boolean {
   try {
     localStorage.setItem(key, JSON.stringify(value));
+    return true;
   } catch {
-    /* التخزين ممتلئ أو محظور — نتجاهل بهدوء */
+    return false;
   }
 }
 

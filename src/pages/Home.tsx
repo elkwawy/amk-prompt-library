@@ -16,6 +16,7 @@ import { PromptCard } from '../components/PromptCard';
 import { SpecialtyIcon } from '../components/SpecialtyIcon';
 import { useApp } from '../context/AppContext';
 import { GROUPS, SPECIALTIES } from '../data/specialties';
+import { usePageMeta } from '../lib/meta';
 
 const FEATURED_IDS = [
   'full-campaign-plan',
@@ -80,6 +81,7 @@ function SectionHeader({
 }
 
 export function Home() {
+  usePageMeta();
   const { prompts, promptMap, playbooks, setPaletteOpen, recent } = useApp();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');

@@ -2,6 +2,7 @@ import { Route as RouteIcon } from 'lucide-react';
 import { EmptyState } from '../components/EmptyState';
 import { PlaybookCard } from '../components/PlaybookCard';
 import { useApp } from '../context/AppContext';
+import { usePageMeta } from '../lib/meta';
 
 const HOW = [
   { n: '1', title: 'اختار المسار', text: 'مسار جاهز لهدف كامل زي كامبين تسويقي أو مشروع ويب من الصفر.' },
@@ -14,6 +15,7 @@ const HOW = [
 ];
 
 export function Playbooks() {
+  usePageMeta('المسارات العملية', 'مسارات برومبتات متسلسلة لهدف كامل: مشروع ويب، كامبين تسويقي، نمو عضوي، إطلاق منتج، ومراجعة مشروع.');
   const { playbooks } = useApp();
 
   return (

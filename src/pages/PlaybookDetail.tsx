@@ -17,6 +17,7 @@ import { EmptyState } from '../components/EmptyState';
 import { PromptRunner } from '../components/PromptRunner';
 import { useApp } from '../context/AppContext';
 import { getSpecialty } from '../data/specialties';
+import { usePageMeta } from '../lib/meta';
 import { getPlaybookIcon } from '../lib/playbookIcons';
 import { cn } from '../lib/utils';
 import { extractVariables } from '../lib/variables';
@@ -28,6 +29,7 @@ export function PlaybookDetail() {
   const { playbookId } = useParams();
   const { playbooks, promptMap, progress, isStepDone, toggleStep, resetPlaybook } = useApp();
   const playbook = playbooks.find((book) => book.id === playbookId);
+  usePageMeta(playbook ? playbook.title : 'المسار غير موجود', playbook?.description);
   const [openPromptId, setOpenPromptId] = useState<string | null>(null);
 
   // نفتح أول خطوة لسه مخلصتش لما المسار يتغير

@@ -46,6 +46,10 @@ interface AppContextValue {
   // مسح كل البيانات المحلية
   clearLocalData: () => void;
 
+  // فشل الحفظ في التخزين المحلي
+  storageError: boolean;
+  dismissStorageError: () => void;
+
   // الواجهة
   paletteOpen: boolean;
   setPaletteOpen: (open: boolean) => void;
@@ -62,6 +66,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [progress, setProgress] = useState<Record<string, string[]>>(() => readLS(STORAGE_KEYS.progress, {}));
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
+  const [storageError, setStorageError] = useState(false);
 
   // تنظيف أي مفاتيح/إعدادات قديمة خاصة بتجربة الـ AI داخل المتصفح
   useEffect(() => {
@@ -72,14 +77,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  useEffect(() => writeLS(STORAGE_KEYS.favorites, favorites), [favorites]);
-  useEffect(() => writeLS(STORAGE_KEYS.recent, recent), [recent]);
-  useEffect(() => writeLS(STORAGE_KEYS.imported, imported), [imported]);
-  useEffect(() => writeLS(STORAGE_KEYS.progress, progress), [progress]);
+  const persist = useCallback((key: string, value: unknown) => {
+    if (!writeLS(key, value)) setStorageError(true);
+  }, []);
 
+  useEffect(() => persist(STORAGE_KEYS.favorites, favorites), [favorites, persist]);
+  useEffect(() => persist(STORAGE_KEYS.recent, recent), [recent, persist]);
+  useEffect(() => persist(STORAGE_KEYS.imported, imported), [imported, persist]);
+  useEffect(() => persist(STORAGE_KEYS.progress, progress), [progress, persist]);
+
+  // المستورد بنفس ID البرومبت المدمج بيحل محله بالكامل (من غير تكرار في المكتبة)
   const prompts = useMemo(() => {
     const importedSorted = [...imported].sort((a, b) => a.title.localeCompare(b.title, 'ar'));
-    return [...BASE_PROMPTS, ...importedSorted];
+    const importedIds = new Set(imported.map((p) => p.id));
+    return [...BASE_PROMPTS.filter((p) => !importedIds.has(p.id)), ...importedSorted];
   }, [imported]);
 
   const promptMap = useMemo(() => new Map(prompts.map((p) => [p.id, p])), [prompts]);
@@ -144,6 +155,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const dismissStorageError = useCallback(() => setStorageError(false), []);
+
   const value: AppContextValue = {
     prompts,
     basePrompts: BASE_PROMPTS,
@@ -163,6 +176,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     toggleStep,
     resetPlaybook,
     clearLocalData,
+    storageError,
+    dismissStorageError,
     paletteOpen,
     setPaletteOpen,
     navOpen,

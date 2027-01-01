@@ -9,12 +9,14 @@ import { PromptRunner } from '../components/PromptRunner';
 import { SpecialtyBadge } from '../components/SpecialtyIcon';
 import { useApp } from '../context/AppContext';
 import { getSpecialty } from '../data/specialties';
+import { usePageMeta } from '../lib/meta';
 import { extractVariables } from '../lib/variables';
 
 export function PromptDetail() {
   const { promptId } = useParams();
   const { promptMap, prompts } = useApp();
   const prompt = promptId ? promptMap.get(promptId) : undefined;
+  usePageMeta(prompt ? prompt.title : 'البرومبت غير موجود', prompt?.description);
 
   const related = useMemo(() => {
     if (!prompt) return [];

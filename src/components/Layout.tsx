@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { useEffect } from 'react';
+import { TriangleAlert, X } from 'lucide-react';
+import { useEffect, type MouseEvent } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { CommandPalette } from './CommandPalette';
@@ -13,8 +14,19 @@ export function Layout() {
     setPaletteOpen,
     navOpen,
     setNavOpen,
+    storageError,
+    dismissStorageError,
   } = useApp();
   const location = useLocation();
+
+  const handleSkipToContent = (event: MouseEvent<HTMLAnchorElement>) => {
+    // منع تغيير الـ hash (HashRouter) والقفز مباشرة لمنطقة المحتوى
+    event.preventDefault();
+    const main = document.getElementById('main-content');
+    if (!main) return;
+    main.focus({ preventScroll: true });
+    main.scrollIntoView({ block: 'start' });
+  };
 
   // غلق القائمة الجانبية والـ palette مع أي تنقل
   useEffect(() => {
@@ -51,6 +63,10 @@ export function Layout() {
 
   return (
     <div className="flex min-h-screen">
+      <a href="#main-content" className="skip-link" onClick={handleSkipToContent}>
+        تخطَّ إلى المحتوى الرئيسي
+      </a>
+
       {/* السايدبار الثابت على الشاشات الكبيرة */}
       <aside className="sticky top-0 hidden h-screen w-72 shrink-0 border-e border-border/60 bg-card/30 backdrop-blur-xl lg:block">
         <Sidebar />
@@ -88,7 +104,11 @@ export function Layout() {
           <SpecialtyStrip />
         </div>
 
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-16 pt-6 sm:px-6 lg:px-8 lg:pt-8">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="mx-auto w-full max-w-7xl flex-1 px-4 pb-16 pt-6 focus:outline-none sm:px-6 lg:px-8 lg:pt-8"
+        >
           <Outlet />
         </main>
 
@@ -101,6 +121,27 @@ export function Layout() {
           </p>
         </footer>
       </div>
+
+      {storageError && (
+        <div
+          role="alert"
+          className="fixed inset-x-0 bottom-4 z-[60] mx-auto flex w-[min(92vw,30rem)] items-start gap-2.5 rounded-2xl border border-amber-400/45 bg-card p-3.5 text-xs leading-6 shadow-2xl"
+        >
+          <TriangleAlert size={16} className="mt-1 shrink-0 text-amber-500" />
+          <p className="flex-1">
+            تعذّر حفظ بياناتك محليًا (التخزين ممتلئ أو محظور في المتصفح). الموقع شغّال، لكن المفضلة
+            والمستورد وتقدم المسارات مش هيتحفظوا بعد إغلاق الصفحة.
+          </p>
+          <button
+            type="button"
+            onClick={dismissStorageError}
+            className="icon-btn h-7 w-7 shrink-0"
+            aria-label="إغلاق التنبيه"
+          >
+            <X size={14} />
+          </button>
+        </div>
+      )}
 
       <CommandPalette />
     </div>

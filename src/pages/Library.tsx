@@ -7,6 +7,7 @@ import { SelectMenu, type SelectOption } from '../components/SelectMenu';
 import { SpecialtyIcon } from '../components/SpecialtyIcon';
 import { useApp } from '../context/AppContext';
 import { SPECIALTIES, getSpecialty } from '../data/specialties';
+import { usePageMeta } from '../lib/meta';
 import { cn, matchesTokens, tokenize } from '../lib/utils';
 
 const LEVELS = ['مبتدئ', 'متوسط', 'متقدم'];
@@ -70,6 +71,13 @@ export function Library() {
   const clearAll = () => setSearchParams(new URLSearchParams(), { replace: true });
 
   const specialty = specialtyId ? getSpecialty(specialtyId) : null;
+  usePageMeta(
+    specialty ? `${specialty.label} — المكتبة` : 'المكتبة',
+    specialty ? specialty.desc : 'ابحث في مكتبة البرومبتات أو فلتر بالتخصص والوسم والمستوى.',
+  );
+
+  // فلتر اللغة يظهر فقط لو فيه لغات مختلفة فعلاً (كل البرومبتات المدمجة عربية)
+  const showLangFilter = useMemo(() => new Set(prompts.map((p) => p.lang)).size > 1, [prompts]);
 
   const countBySpecialty = useMemo(() => {
     const map = new Map<string, number>();
@@ -192,7 +200,14 @@ export function Library() {
 
       {/* الفلاتر */}
       <div className="card relative z-20 p-3.5 sm:p-4">
-        <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-[1.7fr_1fr_1fr_1fr_auto]">
+        <div
+          className={cn(
+            'grid gap-2.5 sm:grid-cols-2',
+            showLangFilter
+              ? 'xl:grid-cols-[1.7fr_1fr_1fr_1fr_auto]'
+              : 'xl:grid-cols-[1.7fr_1fr_1fr_auto]',
+          )}
+        >
           <div className="relative sm:col-span-2 xl:col-span-1">
             <Search
               size={16}
@@ -217,14 +232,16 @@ export function Library() {
             icon={<Gauge size={15} />}
           />
 
-          <SelectMenu
-            value={lang}
-            options={LANG_OPTIONS}
-            onChange={(next) => updateParam('lang', next || null)}
-            allLabel="كل اللغات"
-            ariaLabel="فلتر اللغة"
-            icon={<Globe size={15} />}
-          />
+          {showLangFilter && (
+            <SelectMenu
+              value={lang}
+              options={LANG_OPTIONS}
+              onChange={(next) => updateParam('lang', next || null)}
+              allLabel="كل اللغات"
+              ariaLabel="فلتر اللغة"
+              icon={<Globe size={15} />}
+            />
+          )}
 
           <SelectMenu
             value={tag}

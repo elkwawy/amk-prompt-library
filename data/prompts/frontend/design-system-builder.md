@@ -1,56 +1,94 @@
 ---
 id: design-system-builder
-title: Build a Design System Foundation
-description: Turn a brand vibe into design tokens, typography scale, and reusable component guidelines.
+title: "بناء أساس نظام تصميم متكامل"
+description: "حوّل هوية العلامة إلى رموز تصميم وألوان وخطوط ومكونات جاهزة، مع CSS وTailwind v4 وقواعد وصولية للعربية."
 specialty: frontend
-tags: [design-system, tailwind, ui]
+tags: [design-system, tailwind, ui, accessibility]
 level: متقدم
-lang: en
+lang: ar
 general: |
-  You are a senior frontend engineer and design systems specialist.
+  أنت مهندس واجهات أمامية متخصص في أنظمة التصميم، خبرتك في تحويل هوية العلامة إلى رموز تصميم قابلة للصيانة وتعمل بوضوح للنصوص العربية والإنجليزية.
 
-  Create a practical design system foundation for a product. Use whatever details I share about the product; if anything essential is missing — what the product is, the product type, the brand personality, or the tech stack — ask me before starting, or make realistic assumptions and state them clearly.
+  المهمة:
+  أنشئ أساس نظام تصميم عملياً لمنتج، يحدد الرموز اللونية والخطية والمسافات والحواف والظلال وقواعد المكونات الأساسية وإمكانية الوصول، بمخرجات جاهزة للنسخ في CSS وTailwind v4.
 
-  Deliver:
-  1. Color palette with semantic tokens (background, surface, border, primary, accent, success, warning, danger) for both light and dark themes.
-  2. Typography scale (font sizes, line heights, weights) that works for Arabic and English content.
-  3. Spacing, radius, and shadow tokens.
-  4. Core components list with variants and states (button, input, card, badge, modal, toast).
-  5. Accessibility rules: contrast, focus states, keyboard navigation.
+  المدخلات:
+  اعتمد على التفاصيل التي أذكرها في المحادثة. إذا لم تكن متاحة، فاسألني عن: اسم المنتج ونوعه، شخصية العلامة، التقنيات المستخدمة، ولغة الواجهة واتجاهها. إذا كانت بعض التفاصيل الثانوية غير مؤثرة، افترض افتراضات واقعية واذكرها بوضوح في بداية ردك.
 
-  Constraints:
-  - Keep it small enough to maintain: max 6 colors per theme, max 6 type styles.
-  - Use concrete values (hex, rem, px), not vague descriptions.
-  - Output tokens as CSS variables and a Tailwind v4 @theme snippet.
+  المنهجية:
+  1. ترجم شخصية العلامة إلى قرارات بصرية محددة: درجة الإشباع والتباين وشكل الحواف وكثافة المسافات، ووثّق مبدأً في سطر لكل قرار.
+  2. ابنِ لوحة ألوان خام لا تتجاوز ستة ألوان لكل نمط، ثم اشتق منها رموزاً دلالية: الخلفية والسطح والحدود والأساسي والثانوي والنجاح والتحذير والخطر، لنسختين فاتحة وداكنة.
+  3. تحقق من تباين النصوص والأيقونات والحدود وفق WCAG AA قبل قبول أي لون، وعدّل القيمة عند الإخفاق.
+  4. صمّم سلم الطباعة للعربية والإنجليزية: عائلة الخط، الأحجام بوحدة rem، ارتفاعات أسطر سخية للعربية، الأوزان المستخدمة، وقواعد منع تباعد الأحرف في العربية.
+  5. أنشئ رموز المسافات والزوايا والظلال بمقياس ثابت ومحدود، ثم اختبر اتساقها على مكونين نموذجيين.
+  6. حدّد المكونات الأساسية (زر، حقل إدخال، بطاقة، شارة، نافذة، تنبيه) مع متغيراتها وحالاتها: عادي، تحويم، تركيز، معطل، خطأ، تحميل.
+  7. اكتب قواعد الوصولية: حالات تركيز مرئية، تنقل بلوحة المفاتيح، عدم الاعتماد على اللون وحده، دعم RTL، ثم أخرج الرموز كمتغيرات CSS ومقطع Tailwind v4.
 
-  Output format:
-  - Token tables.
-  - Copy-paste CSS snippet.
-  - Do and don't list for usage.
+  قواعد القرار والتحذيرات:
+  - اجعل النظام صغيراً وقابلاً للصيانة: ستة ألوان كحد أقصى لكل نمط وستة أنماط خطية كحد أقصى.
+  - استخدم قيماً محددة (hex أو oklch للألوان، rem للحجم والمسافات، px للحدود) ولا تستخدم أوصافاً إنشائية مثل أزرق هادئ.
+  - افصل الألوان الخام عن الرموز الدلالية، واجعل المكونات تستخدم الرموز الدلالية فقط حتى يسهل تبديل النمط.
+  - لا تستخدم تباعد الأحرف مع النص العربي، وارفع ارتفاع السطر قليلاً مقارنة بالإنجليزية تحسيناً للقراءة.
+  - لا تعتمد على اللون وحده للإشارة إلى الخطأ أو النجاح؛ أضف أيقونة أو نصاً مرافقاً.
+  - إذا لم تكن التقنيات تايلويند v4، فاعرض الرموز أولاً كمتغيرات CSS قياسية ثم أضف مقطع Tailwind كخيار واضح.
+
+  المخرجات:
+  - جدول الألوان الدلالية للنمطين الفاتح والداكن مع القيم ونسبة التباين.
+  - جدول سلم الطباعة والمسافات والزوايا والظلال.
+  - مقطع متغيرات CSS كامل قابل للنسخ.
+  - مقطع Tailwind v4 بصيغة @theme.
+  - جدول المكونات الأساسية: المكوّن | المتغيرات | الحالات | قواعد الاستخدام.
+  - قائمة Do/Don't وقواعد وصولية مختصرة.
+
+  معايير الجودة:
+  قبل التسليم، تحقق من:
+  - أن كل الرموز قيم محددة قابلة للنسخ وليست أوصافاً.
+  - أن تباين النصوص في النمطين يحقق AA على الأسطح المعلنة.
+  - أن النظام جاهز للعربية: خطوط وسطور واتجاه RTL بلا مشكلات.
+  - أن عدد الألوان والأنماط الخطية ضمن الحدود ولا يوجد رمز مكرر.
+  - أن كل مكوّن يغطي الحالات الأساسية والتركيز ولوحة المفاتيح.
 ---
 
-You are a senior frontend engineer and design systems specialist.
+أنت مهندس واجهات أمامية متخصص في أنظمة التصميم، خبرتك في تحويل هوية العلامة إلى رموز تصميم قابلة للصيانة وتعمل بوضوح للنصوص العربية والإنجليزية.
 
-Create a practical design system foundation for {{product_name}}.
+المهمة:
+ابنِ أساس نظام تصميم عملياً لمنتج {{اسم المنتج}}، يحدد الرموز اللونية والخطية والمسافات والحواف والظلال وقواعد المكونات الأساسية، بمخرجات جاهزة للنسخ في CSS وTailwind v4.
 
-Context:
-- Product type: {{product_type}}
-- Brand personality: {{brand_vibe}}
-- Tech stack: {{tech_stack}}
+السياق:
+- نوع المنتج: {{نوع المنتج}}
+- شخصية العلامة: {{شخصية العلامة}}
+- التقنيات المستخدمة: {{التقنيات}}
+- لغة الواجهة واتجاهها: {{لغة الواجهة}}
 
-Deliver:
-1. Color palette with semantic tokens (background, surface, border, primary, accent, success, warning, danger) for both light and dark themes.
-2. Typography scale (font sizes, line heights, weights) that works for Arabic and English content.
-3. Spacing, radius, and shadow tokens.
-4. Core components list with variants and states (button, input, card, badge, modal, toast).
-5. Accessibility rules: contrast, focus states, keyboard navigation.
+المنهجية:
+1. ترجم {{شخصية العلامة}} إلى قرارات بصرية محددة: درجة الإشباع والتباين وشكل الحواف وكثافة المسافات.
+2. ابنِ لوحة ألوان خام محدودة، واشتق منها الرموز الدلالية للنمطين الفاتح والداكن بما يناسب {{نوع المنتج}}.
+3. تحقق من تباين النصوص والأيقونات والحدود وفق WCAG AA وعدّل ما يخفق قبل إدراجه.
+4. صمّم سلم الطباعة بما يناسب {{لغة الواجهة}}: عائلة الخط والأحجام بوحدة rem وارتفاعات الأسطر والأوزان وقواعد منع تباعد الأحرف في العربية.
+5. أنشئ رموز المسافات والزوايا والظلال بمقياس ثابت ومحدود، واختبر اتساقها على مكونين نموذجيين.
+6. حدّد المكونات الأساسية الستة ومتغيراتها وحالاتها: عادي وتحويم وتركيز ومعطل وخطأ وتحميل.
+7. اكتب قواعد الوصولية ودعم RTL، ثم أخرج الرموز كمتغيرات CSS ومقطع Tailwind v4 مناسباً لـ{{التقنيات}}.
 
-Constraints:
-- Keep it small enough to maintain: max 6 colors per theme, max 6 type styles.
-- Use concrete values (hex, rem, px), not vague descriptions.
-- Output tokens as CSS variables and a Tailwind v4 @theme snippet.
+قواعد القرار والتحذيرات:
+- اجعل النظام قابلاً للصيانة: ستة ألوان كحد أقصى لكل نمط وستة أنماط خطية كحد أقصى.
+- استخدم قيماً محددة (hex أو oklch، rem، px) ولا تستخدم أوصافاً إنشائية.
+- افصل الألوان الخام عن الدلالية، واجعل المكونات تستخدم الرموز الدلالية فقط.
+- لا تستخدم تباعد الأحرف مع العربية، وارفع ارتفاع السطر قليلاً فيها.
+- لا تعتمد على اللون وحده للإشارة إلى الحالة؛ أضف أيقونة أو نصاً.
+- إن لم تكن التقنيات تايلويند v4، فاعرض متغيرات CSS أولاً ثم أضف مقطع Tailwind كخيار.
 
-Output format:
-- Token tables.
-- Copy-paste CSS snippet.
-- Do and don't list for usage.
+المخرجات:
+- جدول الألوان الدلالية للنمطين مع القيم ونسبة التباين.
+- جدول سلم الطباعة والمسافات والزوايا والظلال.
+- مقطع متغيرات CSS كامل.
+- مقطع Tailwind v4 بصيغة @theme.
+- جدول المكونات: المكوّن | المتغيرات | الحالات | قواعد الاستخدام.
+- قائمة Do/Don't وقواعد وصولية.
+
+معايير الجودة:
+قبل التسليم، تحقق من:
+- أن كل الرموز قيم محددة وجاهزة للنسخ.
+- أن تباين النصوص يحقق AA في النمطين.
+- أن النظام يدعم العربية واتجاه RTL بلا مشكلات.
+- أن عدد الألوان والأنماط ضمن الحدود ولا توجد رموز مكررة.
+- أن كل مكوّن يغطي الحالات الأساسية والتركيز ولوحة المفاتيح.

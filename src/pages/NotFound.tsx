@@ -1,8 +1,10 @@
 import { Compass } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { EmptyState } from '../components/EmptyState';
+import { usePageMeta } from '../lib/meta';
 
 export function NotFound() {
+  usePageMeta('الصفحة غير موجودة');
   return (
     <div className="mx-auto max-w-xl py-10">
       <EmptyState

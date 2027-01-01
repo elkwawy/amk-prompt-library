@@ -4,9 +4,11 @@ import { Link } from 'react-router-dom';
 import { EmptyState } from '../components/EmptyState';
 import { PromptCard } from '../components/PromptCard';
 import { useApp } from '../context/AppContext';
+import { usePageMeta } from '../lib/meta';
 import type { Prompt } from '../types';
 
 export function Favorites() {
+  usePageMeta('المفضلة', 'البرومبتات المحفوظة في متصفحك للرجوع إليها بسرعة.');
   const { prompts, favorites } = useApp();
 
   const favoritePrompts = useMemo(

@@ -110,6 +110,29 @@
 }
 
 @layer components {
+  .skip-link {
+    position: fixed;
+    inset-inline-start: 1rem;
+    top: 0.75rem;
+    z-index: 100;
+    transform: translateY(-200%);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--card);
+    color: var(--foreground);
+    padding: 0.6rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.45);
+    transition: transform 0.18s ease;
+  }
+
+  .skip-link:focus-visible {
+    transform: translateY(0);
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
   .card {
     @apply rounded-3xl border border-border bg-card/90;
   }

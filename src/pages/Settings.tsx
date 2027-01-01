@@ -11,6 +11,7 @@ import { useState, type ChangeEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { SpecialtyBadge } from '../components/SpecialtyIcon';
 import { useApp } from '../context/AppContext';
+import { usePageMeta } from '../lib/meta';
 import { exportLibraryJson, parseImportFiles } from '../lib/transfer';
 import { cn } from '../lib/utils';
 
@@ -46,6 +47,7 @@ function MiniStat({ label, value }: { label: string; value: number }) {
 }
 
 export function Settings() {
+  usePageMeta('الإعدادات', 'تصدير واستيراد المكتبة والتحكم في البيانات المحلية المحفوظة في المتصفح.');
   const {
     prompts,
     imported,
@@ -132,8 +134,8 @@ export function Settings() {
             <code dir="ltr" className="font-mono">
               .md
             </code>{' '}
-            بنفس شكل ملفات المكتبة. لو فيه برومبت بنفس الـ ID، المستورد بيستبدله في الطبقة
-            المحلية.
+            بنفس شكل ملفات المكتبة. لو فيه برومبت بنفس الـ ID، المستورد بيحل محل الأصلي في المكتبة
+            (ولو مسحته، الأصلي بيرجع تاني).
           </p>
 
           {importResult && (
